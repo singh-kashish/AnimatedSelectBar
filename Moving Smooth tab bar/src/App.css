@@ -1,0 +1,52 @@
+.App {
+  font-family: sans-serif;
+  text-align: center;
+}
+
+/* ✅ NEW: wrapper to allow absolute positioning */
+.tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid gray;
+  width: 100%;
+}
+
+.ap {
+  text-align: center;
+  padding: 12px 0;
+}
+
+
+/* ❌ REMOVED: hover margin animation (was unrelated to underline) */
+/*
+.ap:hover {
+  transition: margin-right 2s ease-in-out;
+}
+*/
+
+/* ❌ REMOVED: :active animation (only works while mouse is pressed) */
+/*
+#selected:active {
+  transition: border-bottom 3s ease-out;
+}
+*/
+
+/* ✅ NEW: single animated underline */
+.indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 33.33%; /* 100% / 3 tabs */
+  height: 2px;
+  background-color: purple;
+
+  /* ✅ THIS is the animation */
+  transition: transform 300ms ease-in-out;
+}
+.container{
+  position: absolute;
+  top:0;
+  left:0;
+  width: 100%;
+}
